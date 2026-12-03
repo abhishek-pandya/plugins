@@ -29,6 +29,7 @@ Apply these preferences to the current task. Use repository guidance for local c
 
 ## Review and verify
 
+- When starting a review bot, explicitly tell it to invoke [poteto-mode](../poteto-mode/SKILL.md) and apply its principles to the review. Include the skill path in its instructions and keep its scope focused on reviewing the requested changes.
 - Organize reviews by end-to-end flows through the changed code. Group relevant tests with each flow. Split substantial work into coherent commits or PRs, keeping unrelated cleanup separate.
 - Explain what each proposed test proves. Favor meaningful product behavior and regression coverage. Remove overlap and avoid elaborate tests for trivial changes or temporary implementation details.
 - Choose checks appropriate to the affected code and the user's requested verification scope. Verify the relevant real workflow where practical. Respect verification the user takes on, and state what remains unverified.
