@@ -27,6 +27,17 @@ Apply these preferences to the current task. Use repository guidance for local c
 - Justify interfaces, injection, wrappers, and shared components with a concrete need. Reuse useful abstractions; do not add layers that only forward arguments or fragment a simple type.
 - Keep comments that explain nonobvious reasons for a choice, and update them when behavior changes.
 
+## Place code in the owning layer
+
+Follow the repository's architecture instructions and inspect analogous implementations before choosing a layer. Use these responsibilities as defaults where the repository does not define them.
+
+- Keep front-door functions thin. Handle request parsing, authentication context, request-shape validation, and response or error mapping. Delegate the application behavior.
+- Put use-case coordination in the application API layer. Coordinate service calls and enforce caller permissions at the repository's established authorization boundary.
+- Put domain rules, calculations, state transitions, and reusable business behavior in the owning service. Keep that logic independent of HTTP, GraphQL, and other transport details.
+- Before adding logic to a front-door function, ask whether another endpoint, worker, or internal caller would need the same behavior. If so, place it below the front door. A single current caller does not make business logic a front-door responsibility.
+- During review, flag business decisions and multi-step workflows embedded in front-door functions. Name the appropriate existing API or service and explain which responsibility should move.
+- Reuse existing layers. Do not introduce forwarding wrappers or new services solely to satisfy this structure.
+
 ## Review and verify
 
 - When starting a review bot, explicitly tell it to invoke [poteto-mode](../poteto-mode/SKILL.md) and apply its principles to the review. Include the skill path in its instructions and keep its scope focused on reviewing the requested changes.
