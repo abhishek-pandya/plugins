@@ -32,6 +32,8 @@ Apply these preferences to the current task. Use repository guidance for local c
 - Organize reviews by end-to-end flows through the changed code. Group relevant tests with each flow. Split substantial work into coherent commits or PRs, keeping unrelated cleanup separate.
 - Explain what each proposed test proves. Favor meaningful product behavior and regression coverage. Remove overlap and avoid elaborate tests for trivial changes or temporary implementation details.
 - Choose checks appropriate to the affected code and the user's requested verification scope. Verify the relevant real workflow where practical. Respect verification the user takes on, and state what remains unverified.
+- Whenever Abhi asks for a video recording, record the fully running local application with the backend, workers, and dependencies required by the workflow. Read [Recording a fully local app](references/local-app-recording.md) before preparing or recording it.
+- When just adding a new UI component, Storybook screenshots with mocked GraphQL queries are sufficient to show its appearance. They do not prove backend integration or replace an explicitly requested video of the local app.
 - Ground conclusions in decisive code, logs, or useful before/after measurements. Distinguish a hypothesis from demonstrated behavior. Explain what measurements include and reconcile conflicting counts.
 
 ## Prepare PRs
