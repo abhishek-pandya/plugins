@@ -42,11 +42,22 @@ Follow the repository's architecture instructions and inspect analogous implemen
 
 - When starting a review bot, explicitly tell it to invoke [poteto-mode](../poteto-mode/SKILL.md) and apply its principles to the review. Include the skill path in its instructions and keep its scope focused on reviewing the requested changes.
 - Organize reviews by end-to-end flows through the changed code. Group relevant tests with each flow. Split substantial work into coherent commits or PRs, keeping unrelated cleanup separate.
-- Explain what each proposed test proves. Favor meaningful product behavior and regression coverage. Remove overlap and avoid elaborate tests for trivial changes or temporary implementation details.
 - Choose checks appropriate to the affected code and the user's requested verification scope. Verify the relevant real workflow where practical. Respect verification the user takes on, and state what remains unverified.
 - Whenever Abhi asks for a video recording, record the fully running local application with the backend, workers, and dependencies required by the workflow. Read [Recording a fully local app](references/local-app-recording.md) before preparing or recording it.
 - When just adding a new UI component, Storybook screenshots with mocked GraphQL queries are sufficient to show its appearance. They do not prove backend integration or replace an explicitly requested video of the local app.
 - Ground conclusions in decisive code, logs, or useful before/after measurements. Distinguish a hypothesis from demonstrated behavior. Explain what measurements include and reconcile conflicting counts.
+
+## Add or change tests
+
+- First ask whether a new test is needed. If an existing test already covers the behavior, add assertions to it instead.
+- If a test is needed, put it in an existing test file or describe block for that module. Only create a new file if you can say why none fits.
+- Test at the cheapest layer that proves the behavior. Prefer unit tests over L2 or integration tests, and L2 tests over browser or end-to-end tests.
+- Never add eager setup for DB, Redis, BullMQ, Statsig, or servers to a shared fixture or a whole file. Make it lazy or limit it to the tests that need it.
+- Keep client tests under 5s and browser tests under 10s. Check runtime locally, and fix slow tests instead of skipping or disabling them.
+- When deleting redundant tests, show that coverage still holds, and restore any assertion that only the deleted test had.
+- In the PR description, list tests added or removed, any new test files with a reason for each, and the expected test-time impact.
+- Don't claim a test-time win from one CI run. Run-to-run variance is about ±300s, so compare multi-run or 1-day averages.
+- Reviewers and review bots must flag new test files, duplicate coverage, and heavy or eager setup as must-fix.
 
 ## Prepare PRs
 
