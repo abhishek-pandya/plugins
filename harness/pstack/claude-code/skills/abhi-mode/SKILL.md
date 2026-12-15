@@ -43,8 +43,8 @@ Follow the repository's architecture instructions and inspect analogous implemen
 - When starting a review bot, explicitly tell it to invoke [poteto-mode](../poteto-mode/SKILL.md) and apply its principles to the review. Include the skill path in its instructions and keep its scope focused on reviewing the requested changes.
 - Organize reviews by end-to-end flows through the changed code. Group relevant tests with each flow. Split substantial work into coherent commits or PRs, keeping unrelated cleanup separate.
 - Choose checks appropriate to the affected code and the user's requested verification scope. Verify the relevant real workflow where practical. Respect verification the user takes on, and state what remains unverified.
-- Whenever Abhi asks for a video recording, record the fully running local application with the backend, workers, and dependencies required by the workflow. Read [Recording a fully local app](references/local-app-recording.md) before preparing or recording it.
-- When just adding a new UI component, Storybook screenshots with mocked GraphQL queries are sufficient to show its appearance. They do not prove backend integration or replace an explicitly requested video of the local app.
+- For UI changes in Obsidian, read `.agents/skills/verify-ui/SKILL.md` from the current checkout before proposing or performing verification. Use its guidance to choose the appropriate workflow and read only the relevant references for commands, diagnostics, and capture procedures.
+- Treat recordings of the real local application as an important verification step. Whenever preparing a video recording, read [Recording a fully local app](references/local-app-recording.md) and run the backend, workers, and dependencies required by the workflow. Storybook and mocked GraphQL sandbox evidence can show UI behavior, but do not prove backend integration or replace a recording of the real app.
 - Ground conclusions in decisive code, logs, or useful before/after measurements. Distinguish a hypothesis from demonstrated behavior. Explain what measurements include and reconcile conflicting counts.
 
 ## Add or change tests

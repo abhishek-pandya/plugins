@@ -2,6 +2,8 @@
 
 Use this checklist when Abhi requests a video recording of an application workflow. Record the real local application and the services that support it.
 
+In Obsidian, read `.agents/skills/verify-ui/SKILL.md` from the current checkout and use its relevant references for recording commands, E2E execution, diagnostics, and PR artifacts. Apply this checklist's requirements for the real local application when using those procedures. A mocked GraphQL sandbox is not a substitute for the required backend and workers.
+
 ## 1. Start the complete workflow
 
 Follow the repository's development-server instructions. Start the frontend, backend, workers, and local dependencies required by the workflow.
