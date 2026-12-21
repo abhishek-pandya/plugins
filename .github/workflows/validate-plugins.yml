@@ -1,6 +1,17 @@
 name: Validate plugins
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - ".cursor-plugin/marketplace.json"
+      - ".claude-plugin/marketplace.json"
+      - "**/plugin.json"
+      - "schemas/**"
+      - "pstack/**"
+      - "harness/**"
+      - "scripts/**"
+      - ".github/workflows/validate-plugins.yml"
   pull_request:
     paths:
       - ".cursor-plugin/marketplace.json"
