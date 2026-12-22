@@ -41,7 +41,9 @@ Evaluate the review findings against the ticket and code. Fix worthwhile finding
 
 ## 5. Open the draft PR and babysit
 
-Use [Opening a PR](../poteto-mode/playbooks/opening-a-pr.md) to open or update the draft PR. Then run [Babysit](../poteto-mode/playbooks/babysit.md) in `drive` mode. Invoking this skill requests that babysit pass, including addressing and replying to Greptile and other review comments; no separate babysit request is needed. Use `drive` even for a small or docs-only ticket.
+Use [Opening a PR](../poteto-mode/playbooks/opening-a-pr.md) to open or update the draft PR. Immediately request Greptile review by adding the `ready-for-greptile-review` label if missing (`gh pr edit <pr-url> --add-label ready-for-greptile-review`). Verify the label is present and the PR remains a draft. If you cannot apply or verify the label, report the blocker and continue monitoring other checks.
+
+This skill explicitly requests a babysit pass. Run [Babysit](../poteto-mode/playbooks/babysit.md) in `drive` mode, even for a small or docs-only ticket. Address and reply to Greptile and other review comments. Wait for Greptile to finish before claiming completion.
 
 Prefer Claude Code for babysitting when available, to use its monitoring capabilities. Give the babysitter the PR, confirmed scope, and this skill's completion condition. Keep a single babysitter responsible for the PR; if Claude Code is unavailable, babysit in the current harness and report the substitution.
 
