@@ -49,7 +49,9 @@ Follow the repository's architecture instructions and inspect analogous implemen
 
 ## Add or change tests
 
-- First ask whether a new test is needed. If an existing test already covers the behavior, add assertions to it instead.
+- Read the relevant tests before suggesting or adding cases. If they already cover the behavior, add nothing. If only an assertion is missing, extend the existing test.
+- For backend changes, suggest only the most important uncovered flows and edge cases. Each case must catch a distinct failure that no existing or proposed test catches.
+- In backend tests, check only what the function owns in its layer. Assume dependencies honor their contracts. Test how an endpoint maps a service error. Leave the rules that trigger it to the service tests.
 - If a test is needed, put it in an existing test file or describe block for that module. Only create a new file if you can say why none fits.
 - Test at the cheapest layer that proves the behavior. Prefer unit tests over L2 or integration tests, and L2 tests over browser or end-to-end tests.
 - Never add eager setup for DB, Redis, BullMQ, Statsig, or servers to a shared fixture or a whole file. Make it lazy or limit it to the tests that need it.
