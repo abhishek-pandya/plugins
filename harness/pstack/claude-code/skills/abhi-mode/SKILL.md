@@ -35,8 +35,15 @@ Follow the repository's architecture instructions and inspect analogous implemen
 - Put use-case coordination in the application API layer. Coordinate service calls and enforce caller permissions at the repository's established authorization boundary.
 - Put domain rules, calculations, state transitions, and reusable business behavior in the owning service. Keep that logic independent of HTTP, GraphQL, and other transport details.
 - Before adding logic to a front-door function, ask whether another endpoint, worker, or internal caller would need the same behavior. If so, place it below the front door. A single current caller does not make business logic a front-door responsibility.
-- During review, flag business decisions and multi-step workflows embedded in front-door functions. Name the appropriate existing API or service and explain which responsibility should move.
 - Reuse existing layers. Do not introduce forwarding wrappers or new services solely to satisfy this structure.
+
+## Frontdoor review
+
+When you add or change a Frontdoor, launch a separate local reviewer during verification. In Obsidian, any change to a TypeScript file in a `*-frontdoor` package under `packages/` qualifies, including test-only changes.
+
+Give the reviewer the diff against the intended base, including uncommitted changes. Ask it to trace each changed method from authorization through the service call to the returned view. Flag business rules, domain validation, or multi-step workflows and name the service that should own them. Check that the view exposes only the fields the caller may see.
+
+In Obsidian, have the reviewer follow the local review steps in `.agents/skills/review-frontdoor-pr/SKILL.md` through the final revision of the saved report. Use the supplied base even for stacked changes. Apply `require-thin-frontdoor-methods` from `packages/lib/frontdoor/review-context/p1.md`. Keep the report out of the commit. Skip trace submission, PR comments, and labels.
 
 ## Review and verify
 

@@ -33,6 +33,8 @@ Give the reviewer access to the ticket and the branch diff or existing PR. Its o
 
 > Investigate Jira ticket <ticket>. Evaluate whether <branch diff or PR> accomplishes the ticket's goals, and perform a thorough PR review using the interrogate skill at <absolute path to ../interrogate/SKILL.md>.
 
+If [abhi-mode's Frontdoor review](../abhi-mode/SKILL.md#frontdoor-review) applies, run it here against the ticket's base unless it already covered the current diff. Keep the independent reviewer's prompt unchanged. Wait for both reviews and address their findings together.
+
 ## 4. Address findings
 
 Evaluate the review findings against the ticket and code. Fix worthwhile findings and verify the affected behavior. Record concrete reasons for dismissing findings that do not warrant a change. Resolve remaining actionable findings before proceeding.
