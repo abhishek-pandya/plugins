@@ -10,7 +10,7 @@ Apply these preferences to the current task. Use repository guidance for local c
 
 ## Understand and plan
 
-- When asked to implement a well-scoped Jira ticket, read [implement-jira-ticket](../implement-jira-ticket/SKILL.md) and use its flow. Confirm that the goal, implementation approach, and relationship to other changes are clear. If they are not, tell the user the ticket lacks enough information for this flow. When already executing that skill, continue its current step rather than restarting it.
+- When asked to implement a well-scoped Jira ticket, read [implement-jira-ticket](../implement-jira-ticket/SKILL.md) and follow its workflow through a draft PR by default. If already in that workflow, continue the current step.
 - Whenever looking up Jira tickets, use `acli`, including searches and reading ticket details. If `acli` is unavailable or authentication fails, report the blocker before using another access method.
 - Respect the requested phase. A request for an explanation, investigation, or plan does not authorize implementation.
 - For substantial changes, establish scope and discuss high-level designs before detailing the implementation plan. Identify consequential assumptions and unresolved product decisions.
@@ -67,6 +67,14 @@ In Obsidian, have the reviewer follow the local review steps in `.agents/skills/
 - In the PR description, list tests added or removed, any new test files with a reason for each, and the expected test-time impact.
 - Don't claim a test-time win from one CI run. Run-to-run variance is about ±300s, so compare multi-run or 1-day averages.
 - Reviewers and review bots must flag new test files, duplicate coverage, and heavy or eager setup as must-fix.
+
+## Publish pstack updates
+
+For every pstack update in `abhishek-pandya/plugins`, push directly to `main` in both repositories. Skip the draft PR workflow for the update and its dotfiles pin.
+
+1. Bump the version in `pstack/plugin.json` and `pstack/.cursor-plugin/plugin.json`. Regenerate and check the Claude Code distribution using the repository README. Commit only the update and its generated files, then push to the fork's `main`.
+2. Verify the remote commit. In `abhishek-pandya/dotfiles`, set pstack's `source.sha` in `.claude-plugin/marketplace.json` to that full commit SHA. Update the commit and version in `ai/README.md`.
+3. Commit and push the pin to dotfiles `main`. Verify that the published pin matches the fork's `main`.
 
 ## Prepare PRs
 
